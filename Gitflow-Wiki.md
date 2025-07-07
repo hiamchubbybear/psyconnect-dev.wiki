@@ -7,7 +7,7 @@
 
 ## Overview Diagram
 
-![GitFlow Diagram](../blob/main/docs/assets/gitflow-diagram.png)
+![GitFlow Diagram](https://miro.medium.com/v2/resize:fit:1100/format:webp/1*tnvRls6Dg7vFt0zGdtfu_w.png)
 
 *(Insert the GitFlow diagram here, or upload it using GitHub Wiki > Images)*
 
