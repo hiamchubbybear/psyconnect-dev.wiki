@@ -1,38 +1,38 @@
 
-# 🧭 Git Workflow Strategy (GitFlow Model)
+# Git Workflow Strategy (GitFlow Model)
 
-> **Mục tiêu:** Giúp tổ chức phát triển phần mềm theo quy trình có kiểm soát, rõ ràng, và phù hợp với CI/CD, testing, production release.
+> A structured Git branching strategy designed to streamline team collaboration, release management, and CI/CD integration.
 
 ---
 
-## 🔀 Sơ đồ tổng quan
+## Overview Diagram
 
 ![GitFlow Diagram](../blob/main/docs/assets/gitflow-diagram.png)
 
-*(Chèn hình của bạn vào đây, hoặc upload qua tab `Wiki > Images` nếu cần)*
+*(Insert the GitFlow diagram here, or upload it using GitHub Wiki > Images)*
 
 ---
 
-## 🌱 Các loại branch chính
+## Main Branches
 
-| Branch      | Mục đích                                                                 |
-|-------------|--------------------------------------------------------------------------|
-| `main` / `master` | Chứa mã **sẵn sàng triển khai production**. Chỉ nhận merge từ `release` hoặc `hotfix`. |
-| `develop`   | Nhánh chính để tích hợp và test các tính năng trước khi release.        |
-| `feature/*` | Dùng để phát triển **tính năng mới**. Tách ra từ `develop`.              |
-| `release/*` | Chuẩn bị cho một bản phát hành: fix bug nhỏ, cập nhật version…          |
-| `hotfix/*`  | Dùng để sửa lỗi khẩn cấp trên production. Tách từ `main`.               |
+| Branch        | Purpose                                                                 |
+|---------------|-------------------------------------------------------------------------|
+| `main` / `master` | Production-ready code. Only accepts merges from `release` or `hotfix` branches. |
+| `develop`     | Integration branch for features. Used for testing before release.       |
+| `feature/*`   | Used for developing new features. Branches off from `develop`.          |
+| `release/*`   | Prepares a new production release. Includes minor bug fixes, documentation updates, etc. |
+| `hotfix/*`    | Quick fixes for issues in production. Branches off from `main`.         |
 
 ---
 
-## 🔁 Quy trình làm việc
+## Workflow Steps
 
-### 📌 1. Bắt đầu tính năng mới
+### 1. Starting a New Feature
 ```bash
 git checkout develop
 git checkout -b feature/login-page
 ```
-→ Sau khi làm xong:
+After development:
 ```bash
 git checkout develop
 git merge feature/login-page
@@ -41,17 +41,17 @@ git branch -d feature/login-page
 
 ---
 
-### 📌 2. Chuẩn bị phát hành (release)
+### 2. Creating a Release
 ```bash
 git checkout develop
 git checkout -b release/v1.0.0
 ```
-→ Trong nhánh này, bạn:
-- Fix bug nhẹ
-- Cập nhật version, tài liệu
-- Không thêm tính năng mới
+In the release branch:
+- Fix minor bugs
+- Update version and documentation
+- Do not add new features
 
-Khi sẵn sàng release:
+When ready to release:
 ```bash
 git checkout main
 git merge release/v1.0.0
@@ -64,12 +64,12 @@ git branch -d release/v1.0.0
 
 ---
 
-### 📌 3. Sửa lỗi khẩn cấp (hotfix)
+### 3. Hotfixes in Production
 ```bash
 git checkout main
 git checkout -b hotfix/fix-login-bug
 ```
-→ Sau khi sửa xong:
+After fixing:
 ```bash
 git commit -am "Fix login bug"
 git checkout main
@@ -83,32 +83,32 @@ git branch -d hotfix/fix-login-bug
 
 ---
 
-## ✅ Quy ước đặt tên branch
+## Branch Naming Conventions
 
-| Loại        | Định dạng tên gợi ý                |
-|-------------|------------------------------------|
-| Feature     | `feature/[ten-tinh-nang]`          |
-| Release     | `release/v[version]`               |
-| Hotfix      | `hotfix/[ten-loi]`                 |
+| Type     | Suggested Format                     |
+|----------|--------------------------------------|
+| Feature  | `feature/[feature-name]`             |
+| Release  | `release/v[version]`                 |
+| Hotfix   | `hotfix/[short-description]`         |
 
-Ví dụ:
+Examples:
 - `feature/register-form`
 - `release/v2.0.0`
-- `hotfix/fix-payment-fail`
+- `hotfix/fix-payment-failure`
 
 ---
 
-## 🔍 Mẹo và lưu ý
+## Tips and Best Practices
 
-- Không commit trực tiếp vào `main` hoặc `develop`.
-- Luôn mở **pull request (PR)** và review trước khi merge.
-- Có thể dùng `rebase` nếu muốn giữ lịch sử commit sạch.
-- Tag phiên bản production bằng `git tag vX.X.X`.
-- Tự động hóa bằng CI/CD để build/test/lint sau mỗi merge.
+- Never commit directly to `main` or `develop`.
+- Always use pull requests and code reviews.
+- Use `rebase` if you prefer a cleaner commit history.
+- Tag production releases using `git tag vX.X.X`.
+- Integrate with CI/CD to automate build, test, and deployment processes.
 
 ---
 
-## 📚 Tham khảo
+## References
 
 - [GitFlow original article (nvie.com)](https://nvie.com/posts/a-successful-git-branching-model/)
 - [GitHub Flow vs GitFlow (Atlassian)](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
