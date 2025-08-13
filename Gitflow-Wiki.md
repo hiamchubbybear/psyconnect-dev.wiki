@@ -30,13 +30,13 @@
 ### 1. Starting a New Feature
 ```bash
 git checkout develop
-git checkout -b feature/login-page
+git checkout -b feature/login>/login-page
 ```
 After development:
 ```bash
 git checkout develop
-git merge feature/login-page
-git branch -d feature/login-page
+git merge feature/login>/login-page
+git branch -d feature/login>/login-page
 ```
 
 ---
@@ -67,18 +67,18 @@ git branch -d release/v1.0.0
 ### 3. Hotfixes in Production
 ```bash
 git checkout main
-git checkout -b hotfix/fix-login-bug
+git checkout -b hotfix/web/fix-login-bug
 ```
 After fixing:
 ```bash
 git commit -am "Fix login bug"
 git checkout main
-git merge hotfix/fix-login-bug
+git merge hotfix/web/fix-login-bug
 git tag v1.0.1
 
 git checkout develop
-git merge hotfix/fix-login-bug
-git branch -d hotfix/fix-login-bug
+git merge hotfix/web/fix-login-bug
+git branch -d hotfix/web/fix-login-bug
 ```
 
 ---
@@ -87,14 +87,14 @@ git branch -d hotfix/fix-login-bug
 
 | Type     | Suggested Format                     |
 |----------|--------------------------------------|
-| Feature  | `feature/[feature-name]`             |
+| Feature  | `feature/[scope]/[feature-name]`             |
 | Release  | `release/v[version]`                 |
-| Hotfix   | `hotfix/[short-description]`         |
+| Hotfix   | `hotfix/[scope]/[short-description]`         |
 
 Examples:
-- `feature/register-form`
+- `feature/web/register-form`
 - `release/v2.0.0`
-- `hotfix/fix-payment-failure`
+- `hotfix/web/fix-payment-failure`
 
 ---
 
